@@ -1,5 +1,5 @@
 MovieFlix
-MovieFlix is a minimal movie discovery app built with React. Search for movies in real time, browse popular titles with category filters, and pull up detailed info for anything that catches your eye — all powered by the TMDB API.
+is a minimal movie discovery app built with React. Search for movies in real time, browse popular titles with category filters, and pull up detailed info for anything that catches your eye — all powered by the TMDB API.
 
 No login walls, no ads, no "are you still watching?" — just movies.
 
@@ -27,5 +27,5 @@ Head to Settings → API and copy your key (issued instantly, no waiting around)
 Drop it into a .env file in the project root:
 REACT_APP_TMDB_API_KEY=your_api_key_here
 
-Made By Arhaan-dev
 If it helped you find something worth watching, a star would make my day.
+Made By Arhaan-dev.
