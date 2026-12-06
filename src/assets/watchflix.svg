@@ -1,0 +1,90 @@
+<svg
+  class="watchflix-logo"
+  width="380"
+  height="80"
+  viewBox="0 0 380 80"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-label="WatchFlix"
+>
+  <defs>
+    <linearGradient id="wf-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="wf-shine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="transparent"/>
+      <stop offset="45%" stop-color="rgba(255,255,255,0.3)"/>
+      <stop offset="55%" stop-color="rgba(255,255,255,0.3)"/>
+      <stop offset="100%" stop-color="transparent"/>
+    </linearGradient>
+    <clipPath id="wf-clip">
+      <text x="82" y="56" font-family="'Inter','SF Pro Display','Segoe UI',Helvetica,Arial,sans-serif"
+            font-size="44" font-weight="800" letter-spacing="1">WatchFlix</text>
+    </clipPath>
+  </defs>
+
+  <style>
+    .watchflix-logo {
+      cursor: pointer;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .watchflix-logo:hover {
+      transform: scale(1.07) translateY(-2px);
+    }
+
+    .wf-icon {
+      transition: filter 0.45s ease;
+    }
+    .watchflix-logo:hover .wf-icon {
+      filter: drop-shadow(0 4px 12px rgba(124, 58, 237, 0.45))
+              drop-shadow(0 2px 20px rgba(236, 72, 153, 0.25));
+    }
+
+    .wf-shine-rect {
+      transform: translateX(-100%);
+      transition: transform 0.7s ease;
+    }
+    .watchflix-logo:hover .wf-shine-rect {
+      transform: translateX(100%);
+    }
+
+    .wf-accent-line {
+      transition: width 0.4s ease, opacity 0.4s ease;
+      opacity: 0;
+    }
+    .watchflix-logo:hover .wf-accent-line {
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .watchflix-logo, .watchflix-logo * {
+        transition: none !important;
+      }
+    }
+  </style>
+
+  <!-- Icon -->
+  <g class="wf-icon">
+    <rect x="10" y="12" width="56" height="56" rx="16" fill="url(#wf-grad)"/>
+    <polygon points="32,28 54,40 32,52" fill="#fff" opacity="0.95"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="82" y="56"
+        font-family="'Inter','SF Pro Display','Segoe UI',Helvetica,Arial,sans-serif"
+        font-size="44" font-weight="800" letter-spacing="1"
+        fill="url(#wf-grad)">
+    Watch<tspan fill="url(#wf-grad)">Flix</tspan>
+  </text>
+
+  <!-- Shimmer sweep (clipped to text) -->
+  <g clip-path="url(#wf-clip)">
+    <rect class="wf-shine-rect" x="82" y="10" width="280" height="60"
+          fill="url(#wf-shine)"/>
+  </g>
+
+  <!-- Accent underline -->
+  <rect class="wf-accent-line" x="82" y="64" width="240" height="3" rx="1.5"
+        fill="url(#wf-grad)"/>
+</svg>
