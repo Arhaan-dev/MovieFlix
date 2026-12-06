@@ -1,28 +1,31 @@
-# WatchFlix
+MovieFlix
+MovieFlix is a minimal movie discovery app built with React. Search for movies in real time, browse popular titles with category filters, and pull up detailed info for anything that catches your eye — all powered by the TMDB API.
 
-A movie and TV discovery site built with React, TypeScript, Vite and Tailwind CSS.
-Movie/TV metadata comes from [TMDB](https://www.themoviedb.org/); playback uses third-party embed providers.
+No login walls, no ads, no "are you still watching?" — just movies.
 
-## Run locally
+Tech Stack
+React 18 — UI
+BUN.js - Server
+Vite — build tooling
+React Router — client-side routing
+TailwindCSS & Shadcn — styling
+TMDB API — movie data
 
-```bash
-bun install
-cp .env.example .env    # then add your TMDB API key
-bun dev
-```
+Getting Started
+Clone the repo and install dependencies:
 
-The app calls `/api/tmdb`; a Vite dev middleware (`vite.config.ts`) forwards it to TMDB using the key from `.env`.
+git clone https://github.com/Arhaan-dev/MovieFlix.gitcd MovieFlixnpm install
+Start the dev server:
 
-## Build
+npm run dev
+That's it — the app should be live at http://localhost:5173.
 
-```bash
-bun run build
-```
+TMDB API
+All movie data comes from TMDB. Getting a key is painless:
+Create a free account at themoviedb.org
+Head to Settings → API and copy your key (issued instantly, no waiting around)
+Drop it into a .env file in the project root:
+REACT_APP_TMDB_API_KEY=your_api_key_here
 
-## Deploy on Vercel
-
-1. Import the repository into Vercel (the Vite preset is detected automatically).
-2. Add an environment variable `TMDB_API_KEY` for Production and Preview.
-3. Deploy.
-
-`api/tmdb.ts` is a serverless function that talks to TMDB, so the API key stays on the server and never reaches the browser bundle. `vercel.json` adds the SPA fallback so routes like `/movies` and `/player/movie/123` work on refresh.
+Made By Arhaan-dev
+If it helped you find something worth watching, a star would make my day.
