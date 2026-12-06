@@ -5,12 +5,11 @@ No login walls, no ads, no "are you still watching?" — just movies.
 
 Tech Stack
 React 18 — UI
-BUN.js - Server
+Bun — server
 Vite — build tooling
 React Router — client-side routing
-TailwindCSS & Shadcn — styling
+TailwindCSS & shadcn/ui — styling
 TMDB API — movie data
-
 Getting Started
 Clone the repo and install dependencies:
 
@@ -22,6 +21,7 @@ That's it — the app should be live at http://localhost:5173.
 
 TMDB API
 All movie data comes from TMDB. Getting a key is painless:
+
 Create a free account at themoviedb.org
 Head to Settings → API and copy your key (issued instantly, no waiting around)
 Drop it into a .env file in the project root:
