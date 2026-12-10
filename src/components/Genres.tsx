@@ -11,6 +11,7 @@ import {
 import { GenreContext } from "@/context/genres.context"
 import { useContext, useState } from "react"
 import { useNavigate } from "react-router"
+import { ChevronDown } from "lucide-react"
 
 const genreList = [
     {
@@ -84,31 +85,43 @@ const genreList = [
 
 const Genres = () => {
     const { genres, setGenres } = useContext(GenreContext)
-    const [genreName, setGenreName] = useState<string | null>(null)
     const navigate = useNavigate()
+    const [open, setOpen] = useState(false)
+    const genreName = genreList.find((genre) => genre.id === genres)?.name
 
     const onChange = (data: string) => {
-        setGenres(parseInt(data))
+        setGenres(data === "all" ? null : parseInt(data))
+        setOpen(false)
         navigate("/movies")
     }
 
     return (
-        <DropdownMenu>
-            <DropdownMenuTrigger render={<Button variant="ghost" className="cursor-pointer">
-                {!genres ? "Genre" : genreName}</Button>} />
-            <DropdownMenuContent className="w-38">
+        <DropdownMenu open={open} onOpenChange={setOpen}>
+            <DropdownMenuTrigger
+                render={
+                    <Button
+                        variant="ghost"
+                        className="h-9 cursor-pointer gap-1.5 rounded-full border border-border/60 bg-card/40 px-3.5 backdrop-blur-md"
+                    >
+                        {genreName ?? "Genre"}
+                        <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" />
+                    </Button>
+                }
+            />
+            <DropdownMenuContent className="w-44 rounded-xl border border-border/60 bg-popover/90 backdrop-blur-2xl">
                 <DropdownMenuGroup>
                     <DropdownMenuLabel>Select Genres</DropdownMenuLabel>
-                    <DropdownMenuRadioGroup value={genres?.toString() || ""} onValueChange={onChange}>
+                    <DropdownMenuRadioGroup value={genres?.toString() ?? "all"} onValueChange={onChange}>
+                        <DropdownMenuRadioItem value="all" className="py-2">All genres</DropdownMenuRadioItem>
                         {genreList.map((genre) => (
-                            <DropdownMenuRadioItem onClick={() => setGenreName(genre.name)} key={genre.id} value={genre.id.toString()}>
+                            <DropdownMenuRadioItem key={genre.id} value={genre.id.toString()} className="py-2">
                                 {genre.name}
                             </DropdownMenuRadioItem>
                         ))}
                     </DropdownMenuRadioGroup>
                 </DropdownMenuGroup>
             </DropdownMenuContent>
-        </DropdownMenu >
+        </DropdownMenu>
     )
 }
 

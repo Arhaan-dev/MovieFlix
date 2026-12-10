@@ -20,7 +20,7 @@ const ThemeToggle = () => {
             size="icon"
             onClick={toggleTheme}
             aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            className="cursor-pointer"
+            className="h-9 w-9 rounded-full border border-border/60 bg-card/40 backdrop-blur-md"
         >
             {isDark ? <Sun /> : <Moon />}
         </Button>

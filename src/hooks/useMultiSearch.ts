@@ -1,21 +1,42 @@
 import { SearchResultContext } from "@/context/seachResult.context"
 import { tmdbGet } from "@/services/api-client"
-import { useContext, useEffect } from "react"
+import { useContext, useEffect, useState } from "react"
 
 export default function useMultiSearch(input: string) {
     const { setSearchData } = useContext(SearchResultContext)
+    const [isLoading, setIsLoading] = useState(false)
+    const [error, setError] = useState(false)
 
-    const fetchSearch = async () => {
-        if (!input.trim()) return
-
-        try {
-            const res = await tmdbGet("search/multi", { query: input })
-            setSearchData(res.data.results)
-        } catch (error) {
-            console.error(error)
-        }
-    }
     useEffect(() => {
-        fetchSearch()
-    }, [input])
+        const query = input.trim()
+        if (!query) {
+            setIsLoading(false)
+            return
+        }
+
+        let cancelled = false
+        setIsLoading(true)
+        setError(false)
+
+        const timer = setTimeout(async () => {
+            try {
+                const res = await tmdbGet("search/multi", { query })
+                if (!cancelled) setSearchData(res.data.results)
+            } catch (err) {
+                if (!cancelled) {
+                    console.error(err)
+                    setError(true)
+                }
+            } finally {
+                if (!cancelled) setIsLoading(false)
+            }
+        }, 350)
+
+        return () => {
+            cancelled = true
+            clearTimeout(timer)
+        }
+    }, [input, setSearchData])
+
+    return { isLoading, error }
 }

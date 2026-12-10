@@ -11,6 +11,8 @@ export interface MovieResult {
     poster_path: string,
     overview: string,
     name: string,
+    vote_average?: number,
+    release_date?: string,
 }
 
 export default function useMovieList(genres?: number | null) {
@@ -18,10 +20,15 @@ export default function useMovieList(genres?: number | null) {
     const [page, setPage] = useState(1)
     const [hasMore, setHasMore] = useState(true)
     const [isLoading, setIsLoading] = useState(false)
+    const [error, setError] = useState(false)
 
     const fetchPage = async (pageToFetch: number) => {
         setIsLoading(true)
-        if (pageToFetch === 1) setHasMore(true)
+        setError(false)
+        if (pageToFetch === 1) {
+            setHasMore(true)
+            setMovieLists([])
+        }
 
         try {
             const res = await tmdbGet("discover/movie", {
@@ -34,8 +41,9 @@ export default function useMovieList(genres?: number | null) {
             )
             setPage(pageToFetch)
             setHasMore(pageToFetch < res.data.total_pages)
-        } catch (error) {
-            console.error(error)
+        } catch (err) {
+            console.error(err)
+            setError(true)
         } finally {
             setIsLoading(false)
         }
@@ -49,5 +57,5 @@ export default function useMovieList(genres?: number | null) {
         if (!isLoading && hasMore) fetchPage(page + 1)
     }
 
-    return { movieLists, loadMore, hasMore, isLoading }
+    return { movieLists, loadMore, hasMore, isLoading, error }
 }

@@ -10,6 +10,8 @@ export interface TvShowResult {
     poster_path: string,
     overview: string,
     name: string,
+    vote_average?: number,
+    first_air_date?: string,
 }
 
 export default function useTvShowList() {
@@ -17,10 +19,15 @@ export default function useTvShowList() {
     const [page, setPage] = useState(1)
     const [hasMore, setHasMore] = useState(true)
     const [isLoading, setIsLoading] = useState(false)
+    const [error, setError] = useState(false)
 
     const fetchPage = async (pageToFetch: number) => {
         setIsLoading(true)
-        if (pageToFetch === 1) setHasMore(true)
+        setError(false)
+        if (pageToFetch === 1) {
+            setHasMore(true)
+            setTvShowLists([])
+        }
 
         try {
             const res = await tmdbGet("discover/tv", { page: pageToFetch })
@@ -30,8 +37,9 @@ export default function useTvShowList() {
             )
             setPage(pageToFetch)
             setHasMore(pageToFetch < res.data.total_pages)
-        } catch (error) {
-            console.error(error)
+        } catch (err) {
+            console.error(err)
+            setError(true)
         } finally {
             setIsLoading(false)
         }
@@ -45,5 +53,5 @@ export default function useTvShowList() {
         if (!isLoading && hasMore) fetchPage(page + 1)
     }
 
-    return { tvShowLists, loadMore, hasMore, isLoading }
+    return { tvShowLists, loadMore, hasMore, isLoading, error }
 }

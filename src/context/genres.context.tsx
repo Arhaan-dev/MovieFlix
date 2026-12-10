@@ -2,7 +2,7 @@ import { useState, createContext } from "react";
 
 export const GenreContext = createContext<{
     genres: number | null;
-    setGenres: (data: number) => void;
+    setGenres: (data: number | null) => void;
 }>({
     genres: null,
     setGenres: () => { },
