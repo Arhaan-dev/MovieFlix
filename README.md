@@ -25,7 +25,7 @@ All movie data comes from TMDB. Getting a key is painless:
 Create a free account at themoviedb.org
 Head to Settings → API and copy your key (issued instantly, no waiting around)
 Drop it into a .env file in the project root:
-REACT_APP_TMDB_API_KEY=your_api_key_here
+TMDB_API_KEY=your_api_key_here
 
 If it helped you find something worth watching, a star would make my day.
 Made By Arhaan-dev.
